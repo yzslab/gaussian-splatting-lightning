@@ -76,8 +76,8 @@ class ClientThread(threading.Thread):
         R = w2c[:3, :3]
         T = w2c[:3, 3]
 
-        # construct camera
-        fx = torch.tensor([fov2focal(camera.fov, max(image_width, image_height))], dtype=torch.float)
+        # Viser reports the vertical field of view for every aspect ratio.
+        fx = torch.tensor([fov2focal(camera.fov, image_height)], dtype=torch.float)
         camera = Cameras(
             R=R.unsqueeze(0),
             T=T.unsqueeze(0),
